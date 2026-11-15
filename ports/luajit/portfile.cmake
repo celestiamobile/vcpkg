@@ -116,7 +116,11 @@ vcpkg_copy_tools(TOOL_NAMES luajit AUTO_CLEAN)
 vcpkg_fixup_pkgconfig()
 
 # Copy the luajit header files to conventional location for user-wide MSBuild integration
-file(GLOB INCLUDES ${CURRENT_PACKAGES_DIR}/include/luajit/*)
-file(COPY ${INCLUDES} DESTINATION ${CURRENT_PACKAGES_DIR}/include)
+if(VCPKG_DETECTED_MSVC)
+    set(luajit_include_dir "luajit")
+else()
+    set(luajit_include_dir "luajit-2.1")
+endif()
+file(COPY "${CURRENT_PACKAGES_DIR}/include/${luajit_include_dir}/" DESTINATION "${CURRENT_PACKAGES_DIR}/include")
 
 vcpkg_install_copyright(FILE_LIST "${SOURCE_PATH}/COPYRIGHT")
